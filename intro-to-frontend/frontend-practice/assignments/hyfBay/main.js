@@ -3,8 +3,12 @@ console.log("Script loaded");
 const products = getAvailableProducts();
 
 function renderProducts(products) {
-  const mainElement = document.querySelector("main");
-  const productList = document.createElement("ul");
+  const productList = document.querySelector("#product-list");
+  productList.innerHTML = "";
+  if (products.length === 0) {
+    productList.innerHTML = "<li>No products available</li>";
+    return;
+  }
 
   for (let i = 0; i < products.length; i++) {
     const product = products[i];
@@ -19,8 +23,6 @@ function renderProducts(products) {
 
     productList.appendChild(li);
   }
-
-  mainElement.appendChild(productList);
 }
 
 renderProducts(products);
